@@ -1,65 +1,58 @@
-import Image from "next/image";
+import Header from '@/components/Header'
+import Hero from '@/components/Hero'
+import Experience from '@/components/Experience'
+import Projects from '@/components/Projects'
+import Skills from '@/components/Skills'
+import Education from '@/components/Education'
+import Contact from '@/components/Contact'
+import { profile } from '@/data/projects'
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen overflow-hidden bg-[#fff9fb] text-stone-900">
+      <Header />
+      <Hero />
+      
+      <section id="about" className="px-5 py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 border-y border-rose-100 py-16 lg:grid-cols-[0.7fr_1.3fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="section-kicker">About</p>
+            <h2 className="mt-4 max-w-sm text-4xl font-bold leading-tight text-stone-950 md:text-5xl">
+              An analyst focused on business impact.
+            </h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-6">
+            <p className="border border-rose-100 bg-white p-6 text-lg leading-8 text-stone-600 shadow-sm md:col-span-6">
+              I&apos;m a BI and Data Analyst with 4+ years of experience. I&apos;ve driven $6.1M+ in
+              annual impact across revenue growth, player retention and cost efficiency for a
+              platform with 30M+ users.
+            </p>
+            <p className="border border-rose-100 bg-[#fff2f6] p-6 leading-7 text-stone-600 md:col-span-4">
+              I build AI-powered dashboards and self-serve analytics with Claude on a governed
+              Snowflake semantic layer, cutting time-to-insight for senior leadership by up to 90%.
+              Before that, I delivered analytics and AI solutions for a Fortune 500 client,
+              saving $2.3M+ annually.
+            </p>
+            <p className="border border-rose-100 bg-white p-6 leading-7 text-stone-600 md:col-span-2">
+              I hold a Master&apos;s in Information Management from the University of Illinois
+              Urbana-Champaign.
+            </p>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+      
+      <Experience />
+      <Projects />
+      <Skills />
+      <Education />
+      <Contact />
+      
+      {/* Footer */}
+      <footer className="border-t border-rose-100 px-6 py-8">
+        <div className="mx-auto max-w-6xl text-center text-sm text-stone-500">
+          <p>© {new Date().getFullYear()} {profile.name}. Built with Next.js & Tailwind CSS.</p>
         </div>
-      </main>
-    </div>
-  );
+      </footer>
+    </main>
+  )
 }
