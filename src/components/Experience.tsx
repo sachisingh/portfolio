@@ -1,73 +1,68 @@
 'use client'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { experience } from '@/data/projects'
-import { MapPin, Calendar } from 'lucide-react'
 
 export default function Experience() {
   return (
     <section id="experience" className="px-5 py-24">
       <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="mb-14 grid gap-4 md:grid-cols-[0.65fr_1fr]"
-        >
-          <div>
-            <p className="section-kicker">Experience</p>
-            <h2 className="mt-4 text-4xl font-bold leading-tight text-stone-950 md:text-5xl">
-              Work shaped around measurable outcomes.
-            </h2>
-          </div>
-          <p className="max-w-2xl self-end text-lg leading-8 text-stone-600">
-            From client consulting to business intelligence for a competitive mobile gaming platform.
-          </p>
-        </motion.div>
+        <h2 className="text-center text-4xl font-bold leading-tight text-blue-950 md:text-5xl">
+          Where I have <span className="italic text-blue-600">worked</span>
+        </h2>
 
-        <div className="grid gap-4">
+        <ol className="relative mt-14 grid gap-10 before:absolute before:inset-y-0 before:left-5 before:w-0.5 before:-translate-x-1/2 before:bg-blue-300 md:before:left-7">
           {experience.map((job, index) => (
-            <motion.div
+            <motion.li
               key={`${job.company}-${job.title}`}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              className="grid border border-rose-100 bg-white shadow-sm md:grid-cols-[11rem_1fr]"
+              className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 md:grid-cols-[3.5rem_minmax(0,1fr)] md:items-center md:gap-6"
             >
-              <div className="border-b border-rose-100 bg-[#fff2f6] p-6 md:border-b-0 md:border-r">
-                <p className="text-4xl font-bold text-rose-300">0{index + 1}</p>
+              <div
+                aria-hidden="true"
+                className="mt-8 grid size-10 place-items-center overflow-hidden rounded-xl border border-blue-100 bg-linear-to-br from-blue-600 to-indigo-600 text-xl font-bold text-white shadow-md md:mt-0 md:size-14 md:rounded-2xl md:text-2xl"
+              >
+                {job.logo ? <Image src={job.logo} alt="" width={56} height={56} className="size-full" /> : job.company[0]}
               </div>
-              <div className="p-6 md:p-8">
-                <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-2xl font-bold text-stone-950">{job.title}</h3>
-                    <p className="mt-1 font-semibold text-rose-700">{job.company}</p>
-                  </div>
-                </div>
 
-                <div className="mb-5 flex flex-wrap gap-3 text-sm text-stone-500">
-                  <span className="flex items-center gap-1">
-                    <MapPin size={14} />
-                    {job.location}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Calendar size={14} />
-                    {job.period}
-                  </span>
+              <div className="relative grid gap-4 rounded-2xl border border-blue-100 bg-white p-5 pt-9 shadow-lg shadow-blue-900/5 md:grid-cols-[0.55fr_1fr] md:gap-8 md:p-7 md:pt-9">
+                <p
+                  className={`absolute -top-4 left-5 rounded-full border px-4 py-1 text-sm font-semibold md:left-7 ${
+                    index === 0
+                      ? 'border-transparent bg-linear-to-r from-blue-600 to-indigo-600 text-white'
+                      : 'border-blue-200 bg-white text-blue-700'
+                  }`}
+                >
+                  {job.period.replace(' - ', ' to ')}
+                </p>
+                <div>
+                  <h3 className="text-xl font-bold text-blue-950 md:text-2xl">{job.title}</h3>
+                  <p className="mt-1 font-semibold text-blue-700">{job.company}</p>
+                  <p className="mt-1 text-sm text-slate-500">{job.location}</p>
+                  <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-1.5">
+                    {job.tools.map((tool) => (
+                      <li key={tool} className="rounded-lg border border-blue-100 bg-blue-50 px-2 py-0.5 text-xs text-slate-600">
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <ul className="grid gap-2 md:grid-cols-2">
-                  {job.highlights.map((highlight, i) => (
-                    <li key={i} className="border-l-2 border-rose-200 bg-rose-50/45 p-4 text-sm leading-6 text-stone-600">
-                      {highlight}
+                <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600 marker:text-blue-600 md:self-center">
+                  {job.highlights.map((highlight) => (
+                    <li key={highlight}>
+                      {highlight.split('**').map((part, i) =>
+                        i % 2 ? <strong key={i} className="font-semibold text-blue-950">{part}</strong> : part
+                      )}
                     </li>
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

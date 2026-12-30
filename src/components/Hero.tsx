@@ -1,35 +1,60 @@
 'use client'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ArrowDown, Download, Mail } from 'lucide-react'
+import { ArrowDown, Download, Eye, Mail } from 'lucide-react'
 import { profile } from '@/data/projects'
+import AskPanel from './AskPanel'
+
+const heroAction =
+  'flex grow items-center border-white/30 justify-center gap-2 whitespace-nowrap px-3 py-3 text-sm font-semibold text-white sm:px-4 sm:text-base xl:px-5 transition-colors hover:bg-blue-950/30 focus-visible:-outline-offset-4 focus-visible:outline-white'
 
 export default function Hero() {
   return (
-    <section className="paper-grid relative overflow-hidden border-b border-rose-100 px-5 pt-32 pb-20 md:min-h-screen md:pt-40">
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+    <section className="relative px-5 pt-24 pb-14 lg:flex lg:min-h-svh lg:items-center lg:pb-8">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="section-kicker mb-5">Data portfolio</p>
-          <h1 className="max-w-3xl text-5xl font-bold leading-[1.02] text-stone-950 md:text-7xl">
-            {profile.name}
-          </h1>
-          <h2 className="mt-5 text-2xl font-semibold text-rose-700 md:text-4xl">
-            {profile.title}
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-600">
-            {profile.summary}
+          <div className="flex items-center gap-4 lg:gap-6">
+            <Image
+              src={profile.photoUrl}
+              alt={`Portrait of ${profile.name}`}
+              width={144}
+              height={180}
+              preload
+              className="w-24 shrink-0 rounded-2xl border border-blue-300 shadow-lg shadow-blue-900/20 lg:w-36"
+            />
+            <div>
+              <h1 className="text-4xl font-bold leading-[1.05] text-blue-950 lg:text-6xl">
+                <span className="mb-1 block text-lg font-medium text-slate-600 lg:text-xl">Hi, my name is</span>{' '}
+                {profile.name}
+              </h1>
+              <h2 className="mt-2 text-lg font-semibold leading-snug text-blue-700 lg:text-2xl">
+                {profile.title}
+              </h2>
+            </div>
+          </div>
+          <p className="mt-6 max-w-2xl text-lg font-medium leading-7 text-blue-950 xl:text-xl xl:leading-8">{profile.summary}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 xl:text-base">
+            {profile.currently}{' '}
+            <strong className="font-semibold text-blue-700">{profile.availability}</strong>
           </p>
 
-          <div className="mt-8 grid max-w-xl grid-cols-3 border border-rose-100 bg-white/85 shadow-sm">
-            {profile.stats.map(({ value, label }) => (
-              <div key={label} className="border-r border-rose-100 p-4 last:border-r-0">
-                <p className="text-2xl font-bold text-stone-950">{value}</p>
-                <p className="mt-1 text-xs font-semibold uppercase text-stone-500">{label}</p>
-              </div>
-            ))}
+          <div className="mt-7 flex flex-wrap overflow-hidden rounded-xl bg-linear-to-r from-blue-700 to-indigo-600 shadow-lg shadow-blue-900/20 sm:w-fit">
+            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className={heroAction}>
+              <Eye size={18} />
+              View resume
+            </a>
+            <a href={profile.resumeUrl} download className={`border-l ${heroAction}`}>
+              <Download size={18} />
+              Download resume
+            </a>
+            <a href={`mailto:${profile.email}`} className={`basis-full border-t sm:basis-auto sm:border-t-0 sm:border-l ${heroAction}`}>
+              <Mail size={18} />
+              Contact
+            </a>
           </div>
         </motion.div>
 
@@ -37,81 +62,17 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative border border-rose-100 bg-white p-4 shadow-[18px_18px_0_rgba(251,207,232,0.45)] md:p-6"
         >
-          <div className="grid gap-4 md:grid-cols-[1fr_0.86fr]">
-            <div className="border border-rose-100 bg-[#fff2f6] p-6">
-              <p className="text-sm font-semibold uppercase text-rose-700">Current focus</p>
-              <p className="mt-4 text-3xl font-bold leading-tight text-stone-950">
-                Turning messy data into dashboards, insights, and decisions.
-              </p>
-              <div className="mt-8 space-y-3 text-sm text-stone-600">
-                <p className="border-l-2 border-rose-300 pl-4">AI-powered, self-serve analytics</p>
-                <p className="border-l-2 border-rose-300 pl-4">Snowflake optimization and Tableau governance</p>
-                <p className="border-l-2 border-rose-300 pl-4">Experimentation, retention, and revenue growth</p>
-              </div>
-            </div>
-
-            <div className="border border-rose-100 bg-white p-5">
-              <div className="mb-5 flex items-center justify-between border-b border-rose-100 pb-3">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">Signal board</span>
-                <span className="h-2 w-12 bg-rose-200" />
-              </div>
-              <div className="space-y-4">
-                {[72, 48, 86, 62].map((height, index) => (
-                  <div key={height} className="grid grid-cols-[2rem_1fr] items-center gap-3">
-                    <span className="text-xs font-semibold text-stone-400">0{index + 1}</span>
-                    <span className="block h-3 bg-rose-100">
-                      <span className="block h-3 bg-rose-500/70" style={{ width: `${height}%` }} />
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-6 grid grid-cols-3 gap-2">
-                {['SQL', 'BI', 'AI'].map((label) => (
-                  <span key={label} className="border border-rose-100 bg-rose-50 px-2 py-3 text-center text-xs font-bold text-rose-700">
-                    {label}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <a
-              href="#projects"
-              className="flex items-center justify-center gap-2 bg-stone-950 px-5 py-3 font-semibold text-white transition-colors hover:bg-rose-700"
-            >
-              Work
-              <ArrowDown size={18} />
-            </a>
-            <a
-              href={profile.resumeUrl}
-              download
-              className="flex items-center justify-center gap-2 border border-rose-200 bg-white px-5 py-3 font-semibold text-stone-800 transition-colors hover:border-rose-400 hover:text-rose-700"
-            >
-              <Download size={18} />
-              Resume
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className="flex items-center justify-center gap-2 border border-rose-200 bg-white px-5 py-3 font-semibold text-stone-800 transition-colors hover:border-rose-400 hover:text-rose-700"
-            >
-              <Mail size={18} />
-              Contact
-            </a>
-          </div>
+          <AskPanel />
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-rose-400 md:block"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
+      <a
+        href="#about"
+        aria-label="Scroll down to About"
+        className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full p-1 text-blue-700 transition-colors hover:text-blue-950 motion-safe:animate-bounce"
       >
         <ArrowDown size={24} />
-      </motion.div>
+      </a>
     </section>
   )
 }
